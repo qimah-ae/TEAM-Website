@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/inter";
 import "./site.css";
+import { heroImage } from "./content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "https://www.elevenangles.com"),
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "TEAM Communications | Moments People Keep",
     description: "Strategic multimedia, entertainment and creative experiences from the UAE.",
-    images: [{ url: "/media/hero.webp", alt: "A concert audience lit in violet" }],
+    images: [{ url: `/media/${heroImage.name}.webp`, alt: heroImage.alt }],
   },
   twitter: { card: "summary_large_image" },
 };

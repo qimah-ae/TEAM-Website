@@ -21,6 +21,6 @@ Copy `.env.example` to `.env.local` for local email testing. Set production vari
 
 The endpoint validates submissions, checks the browser origin, limits body size, uses a honeypot and throttles requests within each server process. For multi-instance hosting, configure a shared edge rate limit for POST requests to `/api/enquiry`. Set the reverse proxy to overwrite forwarded client-IP headers.
 
-## Content pending confirmation
+## Client revisions
 
-The Claude artifact was unavailable during implementation. The portfolio and pasted brief informed the layout and content. The 200+ talent figure awaits confirmation. The Health & wellness, Product launches and Roadshows filters show an empty state until case studies and matching images are supplied. The event posters and logos are supplied portfolio extracts. Higher-resolution originals would improve the smallest logo and poster assets.
+The hero uses an interim production still from the TEAM portfolio. When the client supplies the replacement, add its WebP to `public/media` and update `heroImage` in `app/content.ts`; the page and its social preview share that setting. Project entries, partner logos, talent labels and the WhatsApp link are also defined in `app/content.ts`.
