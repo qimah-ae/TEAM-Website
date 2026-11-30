@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { email, heroImage, partners, portfolioLink, projects, services, talent, whatsappLink } from "./content";
+import { contactPhone, email, heroImage, partners, portfolioLink, projects, services, talent, whatsappLink } from "./content";
 
 const media = (name: string) => `/media/${name}.webp`;
 const nav = [["About", "about"], ["Our Work", "work"], ["Services", "services"], ["Talent", "talent"], ["Contact", "contact"]];
@@ -148,7 +148,12 @@ function Contact() {
   }
   return <section className="contact section" id="contact"><div className="shell split">
     <div><Heading label="Contact">Tell Us<br />The <em>idea.</em></Heading>
-      <address><a href={`mailto:${email}`}>{email}</a><span>SHAMS, Sharjah Media City<br />Sharjah, UAE</span><a href="https://www.elevenangles.com">www.elevenangles.com ↗</a></address>
+      <address>
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={`tel:${contactPhone.number}`}>{contactPhone.label}</a>
+        <span>SHAMS, Sharjah Media City<br />Sharjah, UAE</span>
+        <a href="https://www.elevenangles.com">www.elevenangles.com ↗</a>
+      </address>
     </div>
     <form onSubmit={submit} className="contact-form">
       <div className="form-grid">

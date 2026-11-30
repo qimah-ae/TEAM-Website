@@ -29,7 +29,8 @@ h3 { font-size: clamp(1.55rem, 2.6vw, 2.75rem); }
 .header { position: fixed; inset: 0 0 auto; z-index: 10; height: 74px; display: flex; align-items: center; justify-content: space-between; padding-inline: 4.5vw; color: var(--paper); background: #1a1024f2; border-bottom: 1px solid #ffffff30; backdrop-filter: blur(14px); }
 .brand img, .footer-brands img { object-fit: contain; height: auto; }
 .header nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 42px); font-size: .83rem; }
-.header nav > a:hover, .footer a:hover { color: var(--gold); }
+.header nav > a:not(.button), .contact address a, .footer a { color: var(--paper); font-weight: 600; }
+.header nav > a:not(.button):is(:hover, :focus-visible), .contact address a:is(:hover, :focus-visible), .footer a:is(:hover, :focus-visible) { color: var(--gold); }
 .menu-toggle { display: none; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 49px; padding: 10px 17px; border: 1px solid currentColor; font-size: .78rem; font-weight: 750; line-height: 1.35; transition: background .2s, color .2s, border-color .2s; }
 .button span { font-size: 1.13rem; }
@@ -109,7 +110,7 @@ h3 { font-size: clamp(1.55rem, 2.6vw, 2.75rem); }
 .contact { background: var(--ink); }
 .contact h2 em { color: var(--gold); }
 .contact .split { align-items: start; }
-address { display: grid; gap: 8px; margin-top: 30px; font-style: normal; overflow-wrap: anywhere; }
+address { display: grid; gap: 8px; margin-top: 30px; font-size: clamp(1rem, 1.3vw, 1.15rem); font-style: normal; overflow-wrap: anywhere; }
 address a { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
 .contact-form label { display: grid; gap: 5px; font-size: .8rem; font-weight: 650; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
@@ -120,7 +121,7 @@ address a { width: fit-content; text-decoration: underline; text-underline-offse
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .footer { background: var(--ink); color: var(--paper); padding-block: 32px; }
 .footer-inner,.footer-brands { display: flex; flex-wrap: wrap; align-items: center; gap: 17px 27px; justify-content: space-between; }
-.footer-inner { font-size: .78rem; padding-right: 48px; }
+.footer-inner { font-size: .875rem; padding-right: 48px; }
 .footer-brands img { max-width: 82px; }
 .whatsapp { position: fixed; right: 17px; bottom: 17px; width: 48px; height: 48px; display: grid; place-items: center; z-index: 8; background: var(--gold); color: var(--ink); border-radius: 50%; box-shadow: 0 3px 14px #0004; }
 .whatsapp:hover { background: #f3d674; }

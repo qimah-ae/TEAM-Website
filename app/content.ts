@@ -1,6 +1,7 @@
 export const email = "together@elevenangles.com";
 export const portfolioLink = `mailto:${email}?subject=Request%20for%20the%20TEAM%20Communications%20portfolio`;
-export const whatsappLink = "https://wa.me/971568505477";
+export const contactPhone = { label: "+971 56 850 5477", number: "+971568505477" };
+export const whatsappLink = `https://wa.me/${contactPhone.number.slice(1)}`;
 export const heroImage = { name: "hero-kayak", alt: "Kayaker with a TEAM Communications paddle at sunset" };
 
 type Project = {
