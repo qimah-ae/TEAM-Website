@@ -83,16 +83,16 @@ h3 { font-size: clamp(1.55rem, 2.6vw, 2.75rem); }
 .partners h2, .contact h2 { text-transform: uppercase; }
 .partners h2 em, .contact h2 em { font-family: var(--display-serif); font-weight: 400; text-transform: none; }
 .partners h2 em { color: #75561d; }
-.partners-header { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
 .partner-strip { overflow: hidden; margin-top: clamp(24px, 4vw, 56px); }
 .partner-track, .partner-row { display: flex; width: max-content; }
 .partner-track { animation: partner-scroll 42s linear infinite; }
-.partner-track.is-paused { animation-play-state: paused; }
 @media (hover: hover) {
   .partner-strip:hover .partner-track { animation-play-state: paused; }
 }
 .partner { display: grid; place-items: center; width: clamp(130px, 17vw, 225px); height: clamp(75px, 9vw, 125px); }
-.partner img { filter: brightness(0); object-fit: contain; width: min(68%, 140px); height: clamp(44px, 6vw, 78px); }
+.partner img { object-fit: contain; width: min(68%, 140px); height: clamp(44px, 6vw, 78px); }
+.partner:is([data-logo="chevrolet"], [data-logo="head-shoulders"], [data-logo="jetour"], [data-logo="lulu"]) img { mix-blend-mode: multiply; }
+.partner:is([data-logo="matcha"], [data-logo="galleria"], [data-logo="squatwolf"]) img { filter: drop-shadow(0 0 1px var(--ink)) drop-shadow(0 1px 1px var(--ink)); }
 @keyframes partner-scroll { to { transform: translateX(-50%); } }
 .talent { background: var(--talent-purple); color: var(--paper); }
 .talent .eyebrow { font: 750 .8rem/1.5 "Inter Variable", sans-serif; letter-spacing: .18em; }
@@ -150,7 +150,7 @@ address a { width: fit-content; text-decoration: underline; text-underline-offse
   .partners .partner-track { animation: none; display: block; width: 100%; }
   .partner-row { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
   .partner { width: 100%; }
-  .partner-row[aria-hidden], .partner-toggle { display: none; }
+  .partner-row[aria-hidden] { display: none; }
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }

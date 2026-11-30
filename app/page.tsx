@@ -76,12 +76,11 @@ function Work() {
 
 function Services() {
   const [active, setActive] = useState<number | null>(0);
-  const [preview, setPreview] = useState<number | null>(null);
-  const image = services[preview ?? active ?? 0];
+  const image = services[active ?? 0];
   return <section className="services section" id="services"><div className="shell">
     <Heading label="Our services">How We <em>Get There.</em></Heading>
     <div className="services-layout">
-      <div className="service-list">{services.map((service, index) => <div className="service" key={service.name} onMouseEnter={() => setPreview(index)} onMouseLeave={() => setPreview(null)}>
+      <div className="service-list">{services.map((service, index) => <div className="service" key={service.name}>
         <h3><button aria-expanded={active === index} aria-controls={`service-${index}`} onClick={() => setActive(active === index ? null : index)}><span>{String(index + 1).padStart(2, "0")}</span>{service.name}<span aria-hidden="true">{active === index ? "−" : "+"}</span></button></h3>
         <p id={`service-${index}`} hidden={active !== index}>{service.detail}</p>
       </div>)}</div>
@@ -91,18 +90,12 @@ function Services() {
 }
 
 function Partners() {
-  const [paused, setPaused] = useState(false);
   return <section className="partners section"><div className="shell">
-    <div className="partners-header">
-      <Heading label="The company we keep">In Good <em>company.</em></Heading>
-      <button className="button partner-toggle" aria-controls="partner-strip" onClick={() => setPaused(!paused)}>
-        {paused ? "Resume logos" : "Pause logos"}
-      </button>
-    </div>
-    <div className="partner-strip" id="partner-strip">
-      <div className={`partner-track${paused ? " is-paused" : ""}`}>
+    <Heading label="The company we keep">In Good <em>company.</em></Heading>
+    <div className="partner-strip">
+      <div className="partner-track">
         {[false, true].map((duplicate) => <ul key={String(duplicate)} className="partner-row" aria-label={duplicate ? undefined : "Clients and partners"} aria-hidden={duplicate || undefined}>
-          {partners.map(([key, name]) => <li className="partner" key={key}>
+          {partners.map(([key, name]) => <li className="partner" data-logo={key} key={key}>
             <Image src={media(key)} width={140} height={80} alt={duplicate ? "" : name} />
           </li>)}
         </ul>)}
