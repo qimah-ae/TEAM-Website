@@ -91,14 +91,22 @@ function Services() {
 }
 
 function Partners() {
+  const [paused, setPaused] = useState(false);
   return <section className="partners section"><div className="shell">
-    <Heading label="The company we keep">In Good <em>company.</em></Heading>
-    <div className="partner-groups">
-      {(["dark", "light"] as const).map((background) => <ul key={background} className={`partner-grid partner-grid-${background}`} aria-label={background === "dark" ? "Clients and partners" : "More clients and partners"}>
-        {partners[background].map(([key, name]) => <li className="partner" key={key}>
-          <Image src={media(key)} width={140} height={80} alt={name} />
-        </li>)}
-      </ul>)}
+    <div className="partners-header">
+      <Heading label="The company we keep">In Good <em>company.</em></Heading>
+      <button className="button partner-toggle" aria-controls="partner-strip" onClick={() => setPaused(!paused)}>
+        {paused ? "Resume logos" : "Pause logos"}
+      </button>
+    </div>
+    <div className="partner-strip" id="partner-strip">
+      <div className={`partner-track${paused ? " is-paused" : ""}`}>
+        {[false, true].map((duplicate) => <ul key={String(duplicate)} className="partner-row" aria-label={duplicate ? undefined : "Clients and partners"} aria-hidden={duplicate || undefined}>
+          {partners.map(([key, name]) => <li className="partner" key={key}>
+            <Image src={media(key)} width={140} height={80} alt={duplicate ? "" : name} />
+          </li>)}
+        </ul>)}
+      </div>
     </div>
   </div></section>;
 }

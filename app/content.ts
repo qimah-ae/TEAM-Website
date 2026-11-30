@@ -26,17 +26,13 @@ export const services = [
   { name: "Public Relations & Brand Amplification", image: "pr", detail: "Strategic planning for media outreach, reputation management and brand positioning." },
   { name: "Event Activation", image: "private", detail: "Experiential marketing and on-ground brand engagement designed around how guests experience an event." },
 ];
-export const partners = {
-  dark: [
+export const partners = [
     ["burger-king", "Burger King"], ["wendys", "Wendy’s"], ["matcha", "The Matcha Tokyo"],
     ["one", "ONE Development"], ["tumbi", "Tumbi Hotels"], ["galleria", "The Galleria"],
     ["yas", "Yas Marina"], ["squatwolf", "SQUATWOLF"], ["wahda", "Al Wahda FC"],
-  ],
-  light: [
     ["chevrolet", "Chevrolet"], ["head-shoulders", "Head & Shoulders"], ["jetour", "JETOUR"],
     ["lulu", "LuLu"], ["sanad", "Sanad"],
-  ],
-} as const;
+] as const;
 export const talent = [
   "Celebrity", "Music Artist", "DJs", "Model", "Influencer & Content Creator",
   "Athlete", "Comedian", "Writer", "Director",
