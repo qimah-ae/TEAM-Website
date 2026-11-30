@@ -1,7 +1,7 @@
 export const email = "together@elevenangles.com";
 export const portfolioLink = `mailto:${email}?subject=Request%20for%20the%20TEAM%20Communications%20portfolio`;
 export const whatsappLink = "https://wa.me/971568505477";
-export const heroImage = { name: "about", alt: "Production camera on set" };
+export const heroImage = { name: "hero-kayak", alt: "Kayaker with a TEAM Communications paddle at sunset" };
 
 type Project = {
   name: string;
@@ -14,12 +14,12 @@ type Project = {
 export const projects: Project[] = [
   { name: "DJ Siangyoo – Abu Dhabi", category: "Event activation", date: "September 2025", image: { name: "sunday", alt: "September 2025 Al Bateen event poster featuring DJ Siangyoo" } },
   { name: "Sky Dominique – Abu Dhabi", category: "Music", date: "November 2025", detail: "Presented by ECSC", image: { name: "takeover", alt: "Original November 2025 event poster showing the artist lineup" } },
-  { name: "Commercial Photography", category: "Lifestyle", date: "Selected photography", image: { name: "commercial", alt: "Editorial portrait featuring a wristwatch" } },
+  { name: "Commercial Photography", category: "Lifestyle", date: "Selected photography", image: { name: "commercial-lululemon", alt: "Red lululemon flags outside a glass-fronted venue" } },
   { name: "Multimedia Production", category: "Production", date: "Behind the scenes", image: { name: "production", alt: "Camera crew filming on location" } },
   { name: "Private Event Settings", category: "Private events", date: "Selected event photography", image: { name: "private", alt: "Outdoor table setting" } },
 ];
 export const services = [
-  { name: "Creative & Design", detail: "Creative consultation and end-to-end visual development, from brand strategy and graphic design to multimedia assets." },
+  { name: "Creative & Design", image: "design-golden-gate", detail: "Creative consultation and end-to-end visual development, from brand strategy and graphic design to multimedia assets." },
   { name: "Social Media Strategy & Management", image: "social", detail: "Platform-specific content, community engagement strategies and performance analytics." },
   { name: "Influencer, Talent & Model Agency", image: "about", detail: "Recruitment, management and activation of influencers, models and talent for brand campaigns." },
   { name: "Production & Promotions", image: "production", detail: "Full-scale video and photography production, with promotional content planned around your brief." },

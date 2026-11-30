@@ -85,7 +85,7 @@ function Services() {
         <h3><button aria-expanded={active === index} aria-controls={`service-${index}`} onClick={() => setActive(active === index ? null : index)}><span>{String(index + 1).padStart(2, "0")}</span>{service.name}<span aria-hidden="true">{active === index ? "−" : "+"}</span></button></h3>
         <p id={`service-${index}`} hidden={active !== index}>{service.detail}</p>
       </div>)}</div>
-      {image.image && <div className="photo service-photo"><Photo name={image.image} /><span>{image.name}</span></div>}
+      {image.image && <div className="photo service-photo" data-image={image.image}><Photo name={image.image} /><span>{image.name}</span></div>}
     </div>
   </div></section>;
 }
@@ -122,6 +122,7 @@ function Talent() {
       <p className="talent-tagline">Diverse by design. Global by default.</p>
       <p className="intro-copy">Artist &amp; Talent Booker for Film, Commercial, Brands, Marketing Campaigns.</p>
       <a className="button gold" href="#contact" onClick={() => window.dispatchEvent(new Event("talent-enquiry"))}>Enquire About Talent <Arrow /></a>
+      <div className="photo talent-photo"><Photo name="talent-dj" alt="DJ at a mixing desk under string lights" /></div>
     </div>
   </div></section>;
 }
@@ -178,7 +179,7 @@ export default function Home() {
       <Hero />
       <section className="about section" id="about"><div className="shell split">
         <div><Heading label="About TEAM">Creativity<br />Without <em>Boundaries.</em></Heading><motion.div {...reveal} className="intro-copy"><p>TEAM Communications is a strategic multimedia and creative agency founded in 2024 by Filipino creatives who call the UAE home.</p><p>We bring a Filipino perspective and an international outlook to campaigns, concerts, branded content and experiences shaped by the cultures they speak to.</p><a className="text-link" href="#services">Get to know our services ↗</a></motion.div></div>
-        <motion.div {...reveal} className="photo about-photo"><Photo name="about" alt="Production camera on set" /></motion.div>
+        <motion.div {...reveal} className="photo about-photo"><Photo name="about-media" alt="Cameras, audio gear and a tablet displaying AI Marketing &amp; Media" /></motion.div>
       </div></section>
       <Work /><Services /><Partners /><Talent />
       <section className="impact section"><div className="shell split"><div><Heading label="Community">Angles of <em>Impact.</em></Heading><p className="intro-copy">Our community initiative supports creative empowerment through mentorship, cultural collaboration, community engagement and grassroots initiatives. We aim to make room for underrepresented voices in the creative industry.</p></div><div className="photo impact-photo"><Photo name="impact" /></div></div></section>

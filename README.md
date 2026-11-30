@@ -23,4 +23,4 @@ The endpoint validates submissions, checks the browser origin, limits body size,
 
 ## Client revisions
 
-The hero uses an interim production still from the TEAM portfolio. When the client supplies the replacement, add its WebP to `public/media` and update `heroImage` in `app/content.ts`; the page and its social preview share that setting. Project entries, partner logos, talent labels and the WhatsApp link are also defined in `app/content.ts`.
+The hero uses the client-supplied kayaking photo. The homepage and its social preview share the `heroImage` setting in `app/content.ts`. Project entries, partner logos, talent labels and the WhatsApp link are also defined in `app/content.ts`.
