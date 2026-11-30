@@ -19,7 +19,7 @@ export const projects: Project[] = [
   { name: "Private Event Settings", category: "Private events", date: "Selected event photography", image: { name: "private", alt: "Outdoor table setting" } },
 ];
 export const services = [
-  { name: "Creative & Design", image: "design", detail: "Creative consultation and end-to-end visual development, from brand strategy and graphic design to multimedia assets." },
+  { name: "Creative & Design", detail: "Creative consultation and end-to-end visual development, from brand strategy and graphic design to multimedia assets." },
   { name: "Social Media Strategy & Management", image: "social", detail: "Platform-specific content, community engagement strategies and performance analytics." },
   { name: "Influencer, Talent & Model Agency", image: "about", detail: "Recruitment, management and activation of influencers, models and talent for brand campaigns." },
   { name: "Production & Promotions", image: "production", detail: "Full-scale video and photography production, with promotional content planned around your brief." },

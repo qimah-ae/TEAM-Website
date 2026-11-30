@@ -85,7 +85,7 @@ function Services() {
         <h3><button aria-expanded={active === index} aria-controls={`service-${index}`} onClick={() => setActive(active === index ? null : index)}><span>{String(index + 1).padStart(2, "0")}</span>{service.name}<span aria-hidden="true">{active === index ? "−" : "+"}</span></button></h3>
         <p id={`service-${index}`} hidden={active !== index}>{service.detail}</p>
       </div>)}</div>
-      <div className="photo service-photo"><Photo name={image.image} /><span>{image.name}</span></div>
+      {image.image && <div className="photo service-photo"><Photo name={image.image} /><span>{image.name}</span></div>}
     </div>
   </div></section>;
 }
