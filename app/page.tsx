@@ -60,8 +60,8 @@ function Work() {
     <Heading label="Selected work">Rooms We<br /><em>Light Up.</em></Heading>
     <div className="project-grid">
       {projects.map(({ name, category, date, detail, image }) =>
-        <article key={name} className={`project ${image ? "" : "project-text"}`}>
-          {image && <div className="photo project-photo"><Photo {...image} sizes="(max-width: 680px) 91vw, (max-width: 900px) 45vw, 30vw" /></div>}
+        <article key={name} className="project">
+          {image && <div className="photo project-photo"><Photo {...image} sizes="(max-width: 900px) 45vw, 30vw" /></div>}
           <div className="project-info">
             <p className="eyebrow">{category}</p>
             <h3>{name}</h3>
@@ -93,11 +93,13 @@ function Services() {
 function Partners() {
   return <section className="partners section"><div className="shell">
     <Heading label="The company we keep">In Good <em>company.</em></Heading>
-    <ul className="partner-grid" aria-label="Clients and partners">
-      {partners.map(([key, name]) => <li className={`partner partner-${key}`} key={key}>
-        <Image src={media(key)} width={140} height={80} alt={name} />
-      </li>)}
-    </ul>
+    <div className="partner-groups">
+      {(["dark", "light"] as const).map((background) => <ul key={background} className={`partner-grid partner-grid-${background}`} aria-label={background === "dark" ? "Clients and partners" : "More clients and partners"}>
+        {partners[background].map(([key, name]) => <li className="partner" key={key}>
+          <Image src={media(key)} width={140} height={80} alt={name} />
+        </li>)}
+      </ul>)}
+    </div>
   </div></section>;
 }
 

@@ -12,8 +12,8 @@ type Project = {
 };
 
 export const projects: Project[] = [
-  { name: "DJ Siangyoo – Abu Dhabi", category: "Event activation", date: "September 2025" },
-  { name: "Sky Dominique – Abu Dhabi", category: "Music", date: "November 2025", detail: "Presented by ECSC" },
+  { name: "DJ Siangyoo – Abu Dhabi", category: "Event activation", date: "September 2025", image: { name: "sunday", alt: "September 2025 Al Bateen event poster featuring DJ Siangyoo" } },
+  { name: "Sky Dominique – Abu Dhabi", category: "Music", date: "November 2025", detail: "Presented by ECSC", image: { name: "takeover", alt: "Original November 2025 event poster showing the artist lineup" } },
   { name: "Commercial Photography", category: "Lifestyle", date: "Selected photography", image: { name: "commercial", alt: "Editorial portrait featuring a wristwatch" } },
   { name: "Multimedia Production", category: "Production", date: "Behind the scenes", image: { name: "production", alt: "Camera crew filming on location" } },
   { name: "Private Event Settings", category: "Private events", date: "Selected event photography", image: { name: "private", alt: "Outdoor table setting" } },
@@ -26,10 +26,17 @@ export const services = [
   { name: "Public Relations & Brand Amplification", image: "pr", detail: "Strategic planning for media outreach, reputation management and brand positioning." },
   { name: "Event Activation", image: "private", detail: "Experiential marketing and on-ground brand engagement designed around how guests experience an event." },
 ];
-export const partners = [
-  ["burger-king", "Burger King"], ["wendys", "Wendy’s"], ["chevrolet", "Chevrolet"], ["head-shoulders", "Head & Shoulders"], ["jetour", "JETOUR"], ["lulu", "LuLu"], ["sanad", "Sanad"],
-  ["matcha", "The Matcha Tokyo"], ["one", "ONE Development"], ["tumbi", "Tumbi Hotels"], ["galleria", "The Galleria"], ["yas", "Yas Marina"], ["squatwolf", "SQUATWOLF"], ["wahda", "Al Wahda FC"],
-];
+export const partners = {
+  dark: [
+    ["burger-king", "Burger King"], ["wendys", "Wendy’s"], ["matcha", "The Matcha Tokyo"],
+    ["one", "ONE Development"], ["tumbi", "Tumbi Hotels"], ["galleria", "The Galleria"],
+    ["yas", "Yas Marina"], ["squatwolf", "SQUATWOLF"], ["wahda", "Al Wahda FC"],
+  ],
+  light: [
+    ["chevrolet", "Chevrolet"], ["head-shoulders", "Head & Shoulders"], ["jetour", "JETOUR"],
+    ["lulu", "LuLu"], ["sanad", "Sanad"],
+  ],
+} as const;
 export const talent = [
   "Celebrity", "Music Artist", "DJs", "Model", "Influencer & Content Creator",
   "Athlete", "Comedian", "Writer", "Director",
